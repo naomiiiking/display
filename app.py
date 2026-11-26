@@ -33,10 +33,11 @@ class App:
         if(self.env=="pi"):
             from inky.auto import auto
         print("running...")
-
+        
+        if(self.env=="pi"):
+            display = auto()
         while(True):
-            if(self.env=="pi"):
-                display = auto()
+            
 
             out = Image.new("RGB", self.dimensions, (255, 255, 255))
 
@@ -74,6 +75,8 @@ class App:
             #d.multiline_text((self.padding_left, self.padding_top + 175), f"{news}", font=fnt_txt, fill=(0, 0, 0))
             #news_ai = self.news.get_news("techcrunch", "")
             #d.multiline_text((self.padding_left, self.padding_top + 235), f"{news_ai}", font=fnt_txt, fill=(0, 0, 0))
+            out = out.rotate(180)
+
 
             if(self.env=="pi"):
                 display.set_image(out)
