@@ -1,8 +1,11 @@
 import os, requests, time
 from dotenv import load_dotenv
 import operator
+import logging
 
 load_dotenv()
+
+log = logging.getLogger("display.weather")
 
 class weatherClient:
     def __init__(self):
@@ -55,5 +58,5 @@ class weatherClient:
                       f"Sunset: {sunset}"]
             return output, icon
         except (requests.RequestException, ValueError, TypeError, AttributeError, KeyError, IndexError) as e:
-            print(f"Error fetching weather data: {e}", flush=True)
+            log.warning("Error fetching weather data: %r", e)
             return ["Weather unavailable", "Weather unavailable", "--:--", "--:--"], "assets/fallback.png"

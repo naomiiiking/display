@@ -1,0 +1,11 @@
+[Unit]
+Description=otelite (local OpenTelemetry log store)
+
+[Service]
+ExecStart=/usr/local/bin/otelite server -port 4318 -db /var/lib/otelite/otel.db
+StateDirectory=otelite
+DynamicUser=yes
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -2,11 +2,13 @@ from clients.weather import weatherClient
 from clients.news import newsClient
 from PIL import Image, ImageDraw, ImageFont
 from dotenv import load_dotenv
-import os, time
+import os, time, logging
 from datetime import datetime
 
 
 load_dotenv()
+
+log = logging.getLogger("display.app")
 
 class App:
     def __init__(self):
@@ -32,16 +34,16 @@ class App:
     def run(self):
         if(self.env=="pi"):
             from inky.auto import auto
-        print("running...")
+        log.info("Display starting (env=%s)", self.env)
         
         if(self.env=="pi"):
             display = auto()
         while(True):
             try:
                 self.render(display if self.env == "pi" else None)
-            except Exception as e:
-                # Never let one bad update kill the display loop
-                print(f"Update failed: {e!r}", flush=True)
+                log.info("Display updated")
+            except Exception:
+                log.exception("Display update failed")
             time.sleep(3600)
 
     def render(self, display):
