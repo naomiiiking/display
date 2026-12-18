@@ -29,8 +29,8 @@ class weatherClient:
     
     def get_weather(self):
         try:
-            resp = requests.get(self.url)
-            resp.raise_for_status
+            resp = requests.get(self.url, timeout=(10, 30))
+            resp.raise_for_status()
 
             weather = (resp.json()).get("weather")[0]
             description = weather.get('description')
@@ -54,5 +54,6 @@ class weatherClient:
                       f"Sunrise: {sunrise}",
                       f"Sunset: {sunset}"]
             return output, icon
-        except requests.RequestException as e:
-            return f"Error fetching weather data: {e}"
+        except (requests.RequestException, ValueError, TypeError, AttributeError, KeyError, IndexError) as e:
+            print(f"Error fetching weather data: {e}", flush=True)
+            return ["Weather unavailable", "Weather unavailable", "--:--", "--:--"], "assets/fallback.png"

@@ -11,8 +11,8 @@ class newsClient():
     def get_news(self, source, keyword):
         url = f"https://newsapi.org/v2/top-headlines?sources={source}&q={keyword}&apiKey={self.api_key}"
         try:
-            resp = requests.get(url)
-            resp.raise_for_status
+            resp = requests.get(url, timeout=(10, 30))
+            resp.raise_for_status()
             resp = resp.json()
 
             output = ""
