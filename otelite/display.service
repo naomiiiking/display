@@ -5,9 +5,9 @@ After=network-online.target otelite.service
 Wants=network-online.target otelite.service
 
 [Service]
-User=pi
-WorkingDirectory=/home/pi/display
-ExecStart=/home/pi/.local/bin/uv run python main.py
+User=naomiking
+WorkingDirectory=/home/naomiking/display
+ExecStart=/home/naomiking/.local/bin/uv run python main.py
 Restart=always
 RestartSec=30
 
